@@ -14,11 +14,13 @@ JOKE = (
 
 
 def main() -> None:
+    if not 1 <= len(JOKE) <= 140:
+        raise SystemExit("joke must be 1-140 characters, got %d" % len(JOKE))
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
-        f.write(JOKE)
+        f.write(JOKE + "\n")
 
 
 if __name__ == "__main__":
